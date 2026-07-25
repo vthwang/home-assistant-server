@@ -23,6 +23,28 @@ Open Home Assistant from another device on the same LAN:
 http://MAC_MINI_LAN_IP:8123
 ```
 
+To find the Mac mini's LAN IP in macOS, open:
+
+```text
+System Settings
+-> Network
+-> Ethernet or Wi-Fi
+-> Details
+-> IP Address
+```
+
+You can also check from Terminal. Run both commands and use the address returned
+by the active network connection:
+
+```bash
+ipconfig getifaddr en0
+ipconfig getifaddr en1
+```
+
+The address normally begins with `192.168.` or `10.`. This Docker setup publishes
+port `8123` on the Mac mini itself, so use the Mac mini's IP address rather than
+a Docker container IP.
+
 For example:
 
 ```text
